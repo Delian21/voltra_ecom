@@ -1,7 +1,9 @@
+import { Box, Scale, Tag } from "lucide-react";
+
 const ITEMS = [
-  { index: "01", text: "Sourced direct — no middleman markup" },
-  { index: "02", text: "Priced fair — what it costs, plus honest margin" },
-  { index: "03", text: "Stock you can see — live counts, honest pills" },
+  { index: "01", icon: Tag, title: "Sourced direct", body: "No middleman markup" },
+  { index: "02", icon: Scale, title: "Priced fair", body: "What it costs, plus an honest margin" },
+  { index: "03", icon: Box, title: "Stock you can see", body: "Live counts, honest status" },
 ] as const;
 
 export function TrustBar() {
@@ -19,13 +21,22 @@ export function TrustBar() {
             The three promises behind every order we ship.
           </p>
         </div>
-        <div className="grid gap-10 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-3">
           {ITEMS.map((item) => (
-            <div key={item.index} className="text-center md:text-left">
-              <p className="font-mono text-[10px] text-volt-text">{item.index}</p>
-              <p className="mx-auto mt-3 max-w-xs text-[14px] leading-6 text-ink-mid md:mx-0">
-                {item.text}
-              </p>
+            <div key={item.index} className="rounded-xl border border-line bg-bg1 p-6">
+              <div className="flex items-start justify-between gap-4">
+                <span
+                  aria-hidden
+                  className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-volt/10 text-volt-text"
+                >
+                  <item.icon className="size-4" />
+                </span>
+                <p className="font-mono text-[10px] text-volt-text">{item.index}</p>
+              </div>
+              <h3 className="mt-4 font-display text-base font-bold tracking-tight text-ink-hi">
+                {item.title}
+              </h3>
+              <p className="mt-1.5 text-[13.5px] leading-6 text-ink-mid">{item.body}</p>
             </div>
           ))}
         </div>
