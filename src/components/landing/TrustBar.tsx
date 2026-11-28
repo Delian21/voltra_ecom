@@ -24,9 +24,8 @@ export function TrustBar() {
         <div className="grid gap-4 md:grid-cols-3">
           {ITEMS.map((item) => (
             <div key={item.index} className="rounded-xl border border-line bg-bg1 p-6">
-              <div className="flex items-center justify-between gap-4">
+              <div className="flex items-center justify-between">
                 <span
-                  aria-hidden
                   className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-volt/10 text-volt-text"
                 >
                   <item.icon className="size-4" />
